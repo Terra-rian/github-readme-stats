@@ -1,11 +1,14 @@
+// @ts-check
+
 import axios from "axios";
-import { CustomError, MissingParamError } from "../common/utils.js";
+import { REQUEST_TIMEOUT } from "../common/http.js";
+import { CustomError, MissingParamError } from "../common/error.js";
 
 /**
  * WakaTime data fetcher.
  *
  * @param {{username: string, api_domain: string }} props Fetcher props.
- * @returns {Promise<WakaTimeData>} WakaTime data response.
+ * @returns {Promise<import("./types").WakaTimeData>} WakaTime data response.
  */
 const fetchWakatimeStats = async ({ username, api_domain }) => {
   if (!username) {
@@ -17,6 +20,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
       `https://${
         api_domain ? api_domain.replace(/\/$/gi, "") : "wakatime.com"
       }/api/v1/users/${username}/stats?is_including_today=true`,
+      { timeout: REQUEST_TIMEOUT },
     );
 
     return data.data;
